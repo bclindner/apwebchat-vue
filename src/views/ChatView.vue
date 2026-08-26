@@ -20,7 +20,7 @@ async function sendMessage(e: Event) {
   message.value = ''
 }
 
-async function clearToast() {
+async function resetConnection() {
   chatStore.resetConnection()
 }
 </script>
@@ -33,7 +33,7 @@ async function clearToast() {
     v-if="chatStore.status == ChatClientStatus.ERRORED"
     title="Failed to connect to Archipelago"
     :text="chatStore.errorMessage"
-    @close="clearToast"
+    @close="resetConnection"
   />
   <form
     class="chat-input"
@@ -41,14 +41,26 @@ async function clearToast() {
     @submit="sendMessage"
   >
     <InputField name="message" v-model="message" />
-    <button name="message" type="submit">Say</button>
+    <div class="form-footer">
+      <button name="message" type="submit">Say</button>
+      <button
+        name="disconnect"
+        type="button"
+        class="disconnect-button"
+        @click="resetConnection"
+      >
+        Disconnect
+      </button>
+    </div>
   </form>
   <form class="chat-input" @submit.prevent="() => chatStore.connect(url, slot, password)" v-else>
     <InputField name="url" label="URL" v-model="url" />
     <InputField name="slot" label="Slot" v-model="slot" />
     <InputField name="password" label="Password" v-model="password" />
-    <LoadingSpinner v-if="chatStore.status == ChatClientStatus.CONNECTING" style="flex-grow: 1;" />
-    <button name="connect" type="submit" v-else>Connect</button>
+    <div class="form-footer">
+      <LoadingSpinner v-if="chatStore.status == ChatClientStatus.CONNECTING" />
+      <button name="connect" type="submit" v-else>Connect</button>
+    </div>
   </form>
 </template>
 
@@ -60,14 +72,15 @@ async function clearToast() {
   border-radius: 3px;
 }
 .chat-input {
-  display: flex;
+  display: grid;
+  gap: 0 12px;
+  grid-template-columns: max-content 1fr;
   flex-direction: column;
   align-items: center;
   margin: 8px 0;
 }
 button {
-  flex-shrink: 1;
-  margin: 0;
+  margin: 0 4px;
   padding: 4px;
   background-color: #1d1f21;
   color: #efefef;
@@ -76,5 +89,14 @@ button {
 }
 button:hover {
   background-color: #2d2f31;
+}
+.form-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+.disconnect-button {
+  background-color: red;
+  border-color: red;
 }
 </style>

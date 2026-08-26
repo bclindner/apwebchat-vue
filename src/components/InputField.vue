@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { defineProps, defineModel } from 'vue'
-  defineProps<{
+   defineProps<{
     name: string
     label?: string
   }>()
@@ -8,21 +8,13 @@
 </script>
 
 <template>
-  <div class="chat-input-field">
-    <label :for="name" v-if="label != null">{{label}}</label>
-    <input :name="name" v-model="model" />
-  </div>
+  <label :for="name" v-if="label != null">{{label}}</label>
+  <input :name="name" v-model="model"  :class="{ fullwidth: label == null }" />
 </template>
 
 <style scoped>
-  .chat-input-field {
-    display: flex;
-    align-items: center;
-    flex-grow: 1;
-    width: 100%;
-  }
   input {
-    flex-grow: 1;
+    grid-column: 2;
     padding: 4px 4px 4px 0;
     margin: 4px 4px 4px 0;
     background-color: #1d1f21;
@@ -31,6 +23,10 @@
     border-radius: 3px;
   }
   label {
+    grid-column: 1;
     margin: 8px 4px 8px 0;
+  }
+  .fullwidth {
+    grid-column: 1 / -1;
   }
 </style>
