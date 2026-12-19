@@ -47,7 +47,8 @@ export const useChatStore = defineStore('chat', {
     async sendMessage(message: string) {
       await client.messages.say(message)
     },
-    resetConnection() {
+    async resetConnection() {
+      await client.socket.disconnect()
       this.status = ChatClientStatus.NOT_CONNECTED,
       this.chatLog = []
       this.errorMessage = ''

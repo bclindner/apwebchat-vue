@@ -21,7 +21,7 @@ async function sendMessage(e: Event) {
 }
 
 async function resetConnection() {
-  chatStore.resetConnection()
+  await chatStore.resetConnection()
 }
 </script>
 
