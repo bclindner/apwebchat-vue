@@ -1,4 +1,5 @@
 export enum ChatClientStatus {
+  UNINITIALIZED,
   NOT_CONNECTED,
   CONNECTING,
   CONNECTED,
