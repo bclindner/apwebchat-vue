@@ -13,13 +13,16 @@ const client = new Client()
 export const useChatStore = defineStore('chat', {
   state: () =>
     ({
-      status: ChatClientStatus.NOT_CONNECTED,
+      status: ChatClientStatus.UNINITIALIZED,
       chatLog: [],
       errorMessage: '',
     }) as ChatStoreState,
   actions: {
     initialize() {
-      client.messages.on('message', this.receiveMessage)
+      if (this.status == ChatClientStatus.UNINITIALIZED) {
+        client.messages.on('message', this.receiveMessage)
+	this.status = ChatClientStatus.NOT_CONNECTED
+      }
     },
     receiveMessage(_text: string, nodes: MessageNode[]) {
       this.chatLog.push(convertMessageNodes(nodes))
