@@ -83,7 +83,7 @@ export function convertMessageNodes(nodes: MessageNode[]): ChatMessage {
           text: entranceNode.text,
         }
       default:
-        throw Error('Unknown node type: ' + node.type)
+        throw Error('Message type is invalid (this should not be possible!)')
     }
   })
   return {
