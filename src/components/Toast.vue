@@ -2,7 +2,6 @@
   defineProps<{
     title: string,
     text: string,
-    duration: number,
   }>()
   defineEmits<{
     (e: 'close'): void

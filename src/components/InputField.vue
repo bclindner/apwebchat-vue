@@ -1,6 +1,5 @@
 <script setup lang="ts">
-  import { defineProps, defineModel } from 'vue'
-   defineProps<{
+  defineProps<{
     name: string
     label?: string
   }>()
