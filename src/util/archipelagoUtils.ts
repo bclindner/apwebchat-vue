@@ -75,6 +75,13 @@ export function convertMessageNodes(nodes: MessageNode[]): ChatMessage {
           class: 'chat-message-part-text',
           text: textNode.text,
         }
+      case 'entrance':
+        const entranceNode = node as TextualMessageNode
+        return {
+          id: nodeId,
+          class: 'chat-message-part-entrance',
+          text: entranceNode.text,
+        }
       default:
         throw Error('Unknown node type: ' + node.type)
     }
