@@ -50,6 +50,9 @@
 .chat-message-part-item-trap {
   color: #d65e80;
 }
+.chat-message-part-item-entrance {
+  color: #6495ed;
+}
 /** color messages **/
 /* see archipelago.js's ValidJSONColorType for details on these */
 .chat-message-part-color-bold {
